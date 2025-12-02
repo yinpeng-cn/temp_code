@@ -1,0 +1,72 @@
+# 统一任务与后端选择配置
+# 当前平台可以通过环境变量 AI_PLATFORM 覆盖：
+#   AI_PLATFORM=soc_rockchip 或 AI_PLATFORM=x86_nvidia 或 AI_PLATFORM=x86_ascend
+current_platform: x86_nvidia
+
+platforms:
+  # 1) X86_64 + NVIDIA 平台（可多张 GPU，可外挂 Ascend）
+  x86_nvidia:
+    compute_backend:
+      auto_select: true
+      default_type: "torch"
+      use_cuda: true
+
+    tasks:
+      cutting:
+        kind: "compute"
+        preferred_backends: ["torch_cuda", "cpu"]
+        required_capabilities: ["cpu"]
+        priority: 20
+
+      co_predict:
+        kind: "inference"
+        preferred_frameworks:
+          - "pytorch"
+          - "openvino_cpu"
+        required_capabilities: ["cuda"]
+        priority: 10
+
+  # 2) 瑞芯微 SoC 平台（ARM64 + RKNN NPU + Mali GPU）
+  soc_rockchip:
+    compute_backend:
+      auto_select: true
+      default_type: "numba"
+      use_cuda: false
+
+    tasks:
+      cutting:
+        kind: "compute"
+        preferred_backends: ["cpu"]
+        required_capabilities: ["cpu"]
+        priority: 20
+
+      co_predict:
+        kind: "inference"
+        preferred_frameworks:
+          - "rknn"
+          - "cpu_fallback"
+        required_capabilities: ["rknn"]
+        priority: 10
+
+  # 3) X86_64 + Ascend 310 平台（可同时存在 NVIDIA GPU）
+  x86_ascend:
+    compute_backend:
+      auto_select: true
+      default_type: "numba"
+      use_cuda: false
+
+    tasks:
+      cutting:
+        kind: "compute"
+        preferred_backends: ["cpu"]
+        required_capabilities: ["cpu"]
+        priority: 20
+
+      co_predict:
+        kind: "inference"
+        preferred_frameworks:
+          - "mindspore_ascend"
+          - "pytorch"
+          - "openvino_cpu"
+        required_capabilities: ["ascend"]
+        priority: 10

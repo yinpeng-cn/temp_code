@@ -1,0 +1,52 @@
+{
+  "routers": [
+    {
+      "module": "app.routers.health",
+      "attr": "router",
+      "enabled": false,
+      "prefix": "",
+      "tags": ["health"],
+      "include_in_schema": true
+    },
+    {
+      "module": "app.routers.demo",
+      "attr": "router",
+      "enabled": true,
+      "prefix": "/demo",
+      "tags": ["demo"],
+      "include_in_schema": true
+    },
+    {
+      "module": "app.routers.audit",
+      "attr": "router",
+      "enabled": true,
+      "prefix": "/audit",
+      "tags": ["audit"],
+      "include_in_schema": true
+    },
+    {
+      "module": "app.routers.user",
+      "attr": "router",
+      "enabled": false,
+      "prefix": "/users",
+      "tags": ["users"],
+      "include_in_schema": true
+    },
+    {
+      "module": "app.mag_material_cutting.routers.cutting_routers",
+      "attr": "router",
+      "enabled": true,
+      "prefix": "/cutting",
+      "tags": ["cutting_opt"],
+      "include_in_schema": true
+    },
+    {
+      "module": "app.routers.infer",
+      "attr": "router",
+      "enabled": true,
+      "prefix": "/infer",
+      "tags": ["inference"],
+      "include_in_schema": true
+    }
+  ]
+}

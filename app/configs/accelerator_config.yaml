@@ -1,0 +1,67 @@
+devices:
+  # X86_64 + NVIDIA / Ascend
+  - id: cpu_x86
+    platform: x86_nvidia
+    vendor: generic
+    type: cpu
+    capabilities: ["cpu"]
+    index: 0
+    role: compute
+    max_concurrency: 16
+    cpu_affinity: []
+
+  - id: nvidia_gpu0
+    platform: x86_nvidia
+    vendor: nvidia
+    type: gpu
+    capabilities: ["cpu", "cuda", "fp16", "fp32"]
+    index: 0
+    role: compute
+    max_concurrency: 4
+
+  - id: nvidia_gpu1
+    platform: x86_nvidia
+    vendor: nvidia
+    type: gpu
+    capabilities: ["cpu", "cuda", "fp16", "fp32"]
+    index: 1
+    role: compute
+    max_concurrency: 4
+
+  - id: ascend_npu0
+    platform: x86_ascend
+    vendor: huawei
+    type: npu
+    capabilities: ["ascend", "mindspore", "int8", "fp16"]
+    index: 0
+    role: infer
+    max_concurrency: 4
+
+  # 瑞芯微 SoC 平台
+  - id: rk3399_cpu
+    platform: soc_rockchip
+    vendor: rockchip
+    type: cpu
+    capabilities: ["cpu"]
+    index: 0
+    role: compute
+    max_concurrency: 4
+    cpu_affinity: []
+
+  - id: rk3399_npu
+    platform: soc_rockchip
+    vendor: rockchip
+    type: npu
+    capabilities: ["rknn", "int8"]
+    index: 0
+    role: infer
+    max_concurrency: 2
+
+  - id: rk3399_mali
+    platform: soc_rockchip
+    vendor: rockchip
+    type: gpu
+    capabilities: ["opencl"]
+    index: 0
+    role: compute
+    max_concurrency: 1

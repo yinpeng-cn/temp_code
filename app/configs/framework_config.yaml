@@ -1,0 +1,20 @@
+frameworks:
+  - name: pytorch
+    can_run_on_types: ["gpu", "cpu"]
+    preferred_vendors: ["nvidia"]
+    model_formats: ["pt", "jit"]
+
+  - name: mindspore_ascend
+    can_run_on_types: ["npu"]
+    preferred_vendors: ["huawei"]
+    model_formats: ["mindir"]
+
+  - name: rknn
+    can_run_on_types: ["npu"]
+    preferred_vendors: ["rockchip"]
+    model_formats: ["rknn"]
+
+  - name: openvino_cpu
+    can_run_on_types: ["cpu"]
+    preferred_vendors: ["generic"]
+    model_formats: ["xml", "bin"]

@@ -1,0 +1,8 @@
+tasks:
+  - name: co_predict
+    preferred_frameworks: ["rknn", "mindspore_ascend", "pytorch", "openvino_cpu"]
+    required_capabilities: ["int8"]
+
+  - name: co_predict
+    preferred_frameworks: ["pytorch", "openvino_cpu"]
+    required_capabilities: ["cuda"]
